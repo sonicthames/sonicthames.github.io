@@ -7,8 +7,8 @@ allowBuilds:
 
 # Keep both at the same version: the override below pins the second.
 catalog:
-  playwright: 1.65.0
-  playwright-core: 1.65.0
+  playwright: 1.65.1
+  playwright-core: 1.65.1
 
 overrides:
   # @axe-core/playwright takes playwright-core as a `>= 1.0.0` peer, so any
@@ -16,7 +16,19 @@ overrides:
   # structurally incompatible with playwright's, which only surfaces as a type
   # error, so keep the peer pinned to the version we test with.
   "@axe-core/playwright>playwright-core": "catalog:"
-  # Storybook pins this plugin to ^0.7.0, which takes glob ^13; 14.0.2 carries
-  # the fix for GHSA-3g3m-2fjr-6pw4 and the minimatch release fixing
-  # GHSA-g3hv-75wg-m249.
-  "@joshwooding/vite-plugin-react-docgen-typescript>glob": 14.0.2
+  # Storybook pins this plugin to ^0.7.0, which takes glob ^13; 14.0.6 carries
+  # the fixes for GHSA-3g3m-2fjr-6pw4 and GHSA-qxr8-q827-836c, and the
+  # minimatch release fixing GHSA-g3hv-75wg-m249.
+  "@joshwooding/vite-plugin-react-docgen-typescript>glob": 14.0.6
+
+# tsrs ships betas younger than pnpm's one-day minimumReleaseAge.
+minimumReleaseAgeExclude:
+  - "@tsrs/darwin-arm64@7.1.0-beta.tsrs7"
+  - "@tsrs/darwin-x64@7.1.0-beta.tsrs7"
+  - "@tsrs/linux-arm64-gnu@7.1.0-beta.tsrs7"
+  - "@tsrs/linux-arm64-musl@7.1.0-beta.tsrs7"
+  - "@tsrs/linux-x64-gnu@7.1.0-beta.tsrs7"
+  - "@tsrs/linux-x64-musl@7.1.0-beta.tsrs7"
+  - "@tsrs/win32-arm64@7.1.0-beta.tsrs7"
+  - "@tsrs/win32-x64@7.1.0-beta.tsrs7"
+  - tsrs@7.1.0-beta.tsrs7

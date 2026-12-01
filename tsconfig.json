@@ -27,7 +27,7 @@
     "noUncheckedSideEffectImports": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "types": ["node", "react/canary", "vite/client", "vitest/globals"],
+    "types": ["node", "vite/client", "vitest/globals"],
     "paths": {
       "@/*": ["./src/*"],
       "@theme/*": ["./src/theme/*"]

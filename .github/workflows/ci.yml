@@ -84,6 +84,9 @@ jobs:
 
       - run: actionlint
 
+      # Installing with --locked checks only this runner's platform.
+      - run: mise lock --check
+
       # Pre-commit scans only staged changes, and hooks can be bypassed.
       - name: Scan history for secrets
         run: gitleaks git --no-banner --redact --verbose --log-opts=HEAD .

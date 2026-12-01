@@ -5,6 +5,9 @@ pre-commit:
     - name: actionlint
       glob: ".github/workflows/*.{yml,yaml}"
       run: if command -v actionlint >/dev/null 2>&1; then actionlint {staged_files}; else echo "actionlint not installed; run 'mise install' to enable" >&2; exit 1; fi
+    - name: toolchain-lock
+      glob: "{mise.toml,mise.lock}"
+      run: mise lock --check
     - name: lint
       run: pnpm lint
     - name: typecheck

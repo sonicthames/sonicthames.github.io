@@ -8,8 +8,9 @@
     "config": ["playwright.config.ts"],
     "entry": ["playwright/**/*.spec.ts"]
   },
-  // scripts/deploy.ts runs it through `pnpm exec`.
-  "ignoreDependencies": ["gh-pages"],
+  // scripts/deploy.ts runs gh-pages through `pnpm exec`; oxlint --type-aware
+  // finds the tsrs-lint binary itself.
+  "ignoreDependencies": ["gh-pages", "tsrs"],
   // mise sets up Lefthook, not pnpm.
   "ignoreBinaries": ["lefthook"],
   "ignoreExportsUsedInFile": {
